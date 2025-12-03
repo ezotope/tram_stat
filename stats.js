@@ -6,21 +6,6 @@ function getTrips() {
 
 // Инициализация статистики
 document.addEventListener('DOMContentLoaded', () => {
-    // Проверка авторизации
-    const user = window.checkAuth();
-    if (user) {
-        document.getElementById('userInfo').textContent = `Привет, ${user.username}!`;
-        
-        const logoutBtn = document.getElementById('logoutBtn');
-        if (logoutBtn) {
-            logoutBtn.addEventListener('click', () => {
-                if (confirm('Вы уверены, что хотите выйти?')) {
-                    window.logout();
-                }
-            });
-        }
-    }
-
     const trips = getTrips();
     
     if (trips.length === 0) {
