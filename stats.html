@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статистика поездок</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>📊 Статистика поездок</h1>
+                <p class="user-info" id="userInfo"></p>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-link">Поездки</a>
+                <a href="stats.html" class="nav-link active">Статистика</a>
+                <button class="btn btn-logout" id="logoutBtn">Выйти</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Общая статистика -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🚋</div>
+                    <div class="stat-value" id="totalTrips">0</div>
+                    <div class="stat-label">Всего поездок</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-value" id="avgTime">0</div>
+                    <div class="stat-label">Среднее время (мин)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🛤️</div>
+                    <div class="stat-value" id="popularRoute">-</div>
+                    <div class="stat-label">Популярный маршрут</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📍</div>
+                    <div class="stat-value" id="popularStop">-</div>
+                    <div class="stat-label">Частая остановка</div>
+                </div>
+            </div>
+
+            <!-- Среднее время по маршрутам -->
+            <div class="card">
+                <h2>Среднее время поездки по маршрутам</h2>
+                <canvas id="routeTimeChart"></canvas>
+            </div>
+
+            <!-- Среднее время между остановками -->
+            <div class="card">
+                <h2>Среднее время между остановками</h2>
+                <div id="stopPairsStats" class="stop-pairs-list">
+                    <!-- Статистика будет добавлена через JavaScript -->
+                </div>
+            </div>
+
+            <!-- Распределение по маршрутам -->
+            <div class="card">
+                <h2>Распределение поездок по маршрутам</h2>
+                <canvas id="routeDistributionChart"></canvas>
+            </div>
+
+            <!-- Распределение по трамваям -->
+            <div class="card">
+                <h2>Распределение поездок по трамваям</h2>
+                <canvas id="tramDistributionChart"></canvas>
+            </div>
+
+            <!-- Временная динамика -->
+            <div class="card">
+                <h2>Динамика поездок по дням</h2>
+                <canvas id="dailyTripsChart"></canvas>
+            </div>
+
+            <!-- Топ маршрутов -->
+            <div class="card">
+                <h2>Топ-10 самых частых маршрутов</h2>
+                <div id="topRoutes" class="top-list">
+                    <!-- Список будет добавлен через JavaScript -->
+                </div>
+            </div>
+
+            <!-- Статистика по остановкам -->
+            <div class="card">
+                <h2>Статистика по остановкам</h2>
+                <div class="stop-stats-grid">
+                    <div>
+                        <h3>Откуда едете</h3>
+                        <canvas id="startStopsChart"></canvas>
+                    </div>
+                    <div>
+                        <h3>Куда едете</h3>
+                        <canvas id="endStopsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+    <script src="stats.js"></script>
+</body>
+</html>
+

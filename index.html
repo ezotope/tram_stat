@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трамвайный трекер</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>🚋 Трамвайный трекер</h1>
+                <p class="user-info" id="userInfo"></p>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-link active">Поездки</a>
+                <a href="stats.html" class="nav-link">Статистика</a>
+                <button class="btn btn-logout" id="logoutBtn">Выйти</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Состояние: не в поездке -->
+            <div class="card" id="notInTripCard">
+                <h2>Начать новую поездку</h2>
+                <p class="card-description">Нажмите кнопку, когда сядете в трамвай, чтобы зафиксировать время начала поездки</p>
+                <button class="btn btn-primary btn-large" id="startTripBtn">
+                    🚋 Начать поездку
+                </button>
+            </div>
+
+            <!-- Состояние: в поездке -->
+            <div class="card trip-active" id="inTripCard" style="display: none;">
+                <div class="trip-timer-section">
+                    <h2>Поездка в процессе</h2>
+                    <div class="timer-display">
+                        <div class="timer-value" id="timerDisplay">00:00</div>
+                        <div class="timer-label">Время в пути</div>
+                    </div>
+                </div>
+
+                <form id="tripForm">
+                    <div class="form-group">
+                        <label for="tramNumber">Номер трамвая</label>
+                        <input type="number" id="tramNumber" name="tramNumber" min="1" placeholder="Введите номер трамвая">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="routeNumber">Номер маршрута</label>
+                        <input type="number" id="routeNumber" name="routeNumber" min="1" placeholder="Введите номер маршрута">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startStop">Начальная остановка</label>
+                        <select id="startStop" name="startStop">
+                            <option value="">Выберите остановку</option>
+                            <option value="Дом">Дом</option>
+                            <option value="метро Войковская">метро Войковская</option>
+                            <option value="1-ый Новоподмосковный переулок">1-ый Новоподмосковный переулок</option>
+                            <option value="улица Константина Царева">улица Константина Царева</option>
+                            <option value="12">12</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endStop">Конечная остановка</label>
+                        <select id="endStop" name="endStop">
+                            <option value="">Выберите остановку</option>
+                            <option value="Дом">Дом</option>
+                            <option value="метро Войковская">метро Войковская</option>
+                            <option value="1-ый Новоподмосковный переулок">1-ый Новоподмосковный переулок</option>
+                            <option value="улица Константина Царева">улица Константина Царева</option>
+                            <option value="12">12</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelTripBtn">Отменить поездку</button>
+                        <button type="submit" class="btn btn-primary" id="finishTripBtn">✅ Завершить поездку</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Последние поездки</h2>
+                <div id="recentTrips" class="trips-list">
+                    <!-- Поездки будут добавлены через JavaScript -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
